@@ -202,3 +202,21 @@ export const KEYS = {
   assets: "sponsor-assets",
   essay: (slug) => `essay:${slug || "untitled"}`,
 };
+
+export async function getPublishingTracks() {
+  const response = await request('/api/publishing-tracks');
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+
+export async function savePublishingTrack(item, revision) {
+  const response = await request('/api/publishing-tracks', {
+    method: 'PUT',
+    headers: {'content-type': 'application/json'},
+    body: JSON.stringify({item, revision}),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
