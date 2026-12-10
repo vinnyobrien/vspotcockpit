@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import BackstageApplications from "./BackstageApplications.jsx";
 import { Send, Check, Plus, Copy, ExternalLink, X, Clock4, Mail } from "lucide-react";
 import {
   C, BODY, DISPLAY, MONO, Mono, Big, Card, Section, Pill, Field, Note,
@@ -221,6 +222,7 @@ export default function Guests({ guests, setGuests, sSet, K, today }) {
 
   return (
     <div>
+      <BackstageApplications />
       <Note>
         Five stages, four assets, six emails. Every send is logged against the guest, so you can see
         where each one actually is rather than trying to remember.
